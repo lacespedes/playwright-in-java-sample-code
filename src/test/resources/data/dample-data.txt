@@ -1,0 +1,15 @@
+docker-compose up -d
+docker exec -it playwright_java bash
+
+mvn clean compile
+mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps"
+
+mvn clean test-compile
+mvn exec:java -e -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install --with-deps" -Dexec.classpathScope=test
+
+mvn test
+
+mvn test -Dtest=AnAnnotatedPlaywrightTest
+mvn test -Dtest=PlaywrightLocatorsTest$LocatingElementsUsingCSS
+mvn test -Dtest=PlaywrightLocatorsTest$LocatingElementsUsingCSS#locateTheSendButtonByAttribute
+mvn test -Dtest=AddingItemsToTheCartTest#searchForPliers

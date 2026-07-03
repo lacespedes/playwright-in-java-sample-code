@@ -1,0 +1,11 @@
+services:
+  playwright-env:
+    build: .
+    container_name: playwright_java
+    volumes:
+      - .:/app
+      # Mapeo de caché de Maven (ajusta la ruta izquierda si estás en Windows puro, 
+      # en Linux/WSL/Mac usa ~/.m2)
+      - ~/.m2:/root/.m2 
+    # Mantenemos el contenedor vivo en segundo plano
+    command: tail -f /dev/null
